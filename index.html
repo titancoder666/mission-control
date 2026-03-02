@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Control — Michael Zhang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { accent: '#00e5cc', bg: '#0a0a0a', card: '#1a1a1a', border: '#333' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0a0a0a; font-family: 'Inter', sans-serif; }
+    .glow { box-shadow: 0 0 20px rgba(0,229,204,0.08); }
+    .status-live { background: #00e5cc22; color: #00e5cc; }
+    .status-dev { background: #f59e0b22; color: #f59e0b; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  </style>
+</head>
+<body class="text-gray-200 min-h-screen">
+
+  <!-- Header -->
+  <header class="border-b border-border px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Mission Control</h1>
+      <p class="text-sm text-gray-500 mt-0.5">Michael Zhang · CEO Dashboard</p>
+    </div>
+    <div class="text-right">
+      <div id="clock" class="text-accent font-mono text-lg font-semibold"></div>
+      <div id="date" class="text-xs text-gray-500"></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Products -->
+    <section>
+      <h2 class="text-xl font-bold text-white mb-4">🚀 Products</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-card border border-border rounded-xl p-5 glow">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-white">UnAI 去AI味</h3>
+            <span class="status-live text-xs font-semibold px-2.5 py-0.5 rounded-full">LIVE</span>
+          </div>
+          <p class="text-sm text-gray-400 mb-4">AI writing humanizer — remove AI fingerprints from text</p>
+          <a href="https://unai-nho8.vercel.app" target="_blank" class="text-accent text-sm hover:underline">unai-nho8.vercel.app →</a>
+        </div>
+        <div class="bg-card border border-border rounded-xl p-5 glow">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-white">Polymarket Tax Engine</h3>
+            <span class="status-live text-xs font-semibold px-2.5 py-0.5 rounded-full">LIVE</span>
+          </div>
+          <p class="text-sm text-gray-400 mb-4">Crypto tax reports for Polymarket — $49/tax year</p>
+          <a href="https://polymarket-tax-engine.vercel.app" target="_blank" class="text-accent text-sm hover:underline">polymarket-tax-engine.vercel.app →</a>
+        </div>
+        <div class="bg-card border border-border rounded-xl p-5 glow">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-white">AI Money Moves</h3>
+            <span class="status-dev text-xs font-semibold px-2.5 py-0.5 rounded-full">DEV</span>
+          </div>
+          <p class="text-sm text-gray-400 mb-4">Daily AI business playbooks newsletter — $29/mo</p>
+          <span class="text-gray-500 text-sm">In development</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Runwin Lead Gen -->
+    <section>
+      <h2 class="text-xl font-bold text-white mb-4">🏭 Runwin Lead Gen</h2>
+      <div class="bg-card border border-border rounded-xl p-5 glow">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+          <span class="text-sm text-yellow-400 font-medium">Building workflows in n8n</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <div class="bg-bg border border-border rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-white">—</div>
+            <div class="text-xs text-gray-500 mt-1">Leads Scraped</div>
+          </div>
+          <div class="bg-bg border border-border rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-white">—</div>
+            <div class="text-xs text-gray-500 mt-1">Emails Found</div>
+          </div>
+          <div class="bg-bg border border-border rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-white">—</div>
+            <div class="text-xs text-gray-500 mt-1">A-Rated Matches</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://anjunzhang.app.n8n.cloud" target="_blank" class="text-accent text-sm hover:underline">n8n Dashboard →</a>
+          <a href="https://docs.google.com/spreadsheets/d/1t0jtglrnXvhkWywfSbfwIptHxmAndZw4pusypPb9deI/" target="_blank" class="text-accent text-sm hover:underline">Google Sheet →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deadlines -->
+    <section>
+      <h2 class="text-xl font-bold text-white mb-4">📚 Deadlines</h2>
+      <div class="flex flex-wrap gap-2 mb-4">
+        <button onclick="filterDeadlines('all')" class="deadline-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-accent/20 text-accent border border-accent/30">All</button>
+        <button onclick="filterDeadlines('overdue')" class="deadline-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bg text-gray-400 border border-border hover:border-red-500/50">🔴 Overdue / Today</button>
+        <button onclick="filterDeadlines('week')" class="deadline-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bg text-gray-400 border border-border hover:border-yellow-500/50">🟡 This Week</button>
+        <button onclick="filterDeadlines('later')" class="deadline-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bg text-gray-400 border border-border hover:border-green-500/50">🟢 Later</button>
+      </div>
+      <div id="deadlines-container" class="space-y-2"></div>
+    </section>
+
+    <!-- Alien Status -->
+    <section>
+      <h2 class="text-xl font-bold text-white mb-4">🤖 Alien Status</h2>
+      <div class="bg-card border border-border rounded-xl p-5 glow">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div class="bg-bg border border-border rounded-lg p-4">
+            <div class="text-sm font-medium text-white mb-2">Active Cron Jobs</div>
+            <ul class="text-xs text-gray-400 space-y-1">
+              <li>⏰ Daily Morning Brief — 6:15 AM EST</li>
+              <li>📊 Deadline Tracker — 4 courses monitored</li>
+              <li>🔔 Exam Reminders — 1mo / 2wk / 1day</li>
+            </ul>
+          </div>
+          <div class="bg-bg border border-border rounded-lg p-4 flex flex-col items-center justify-center">
+            <p class="text-sm text-gray-400 mb-3">Need something done?</p>
+            <a href="https://t.me/Anjunzhang" target="_blank" class="bg-accent text-black font-semibold px-5 py-2.5 rounded-lg text-sm hover:opacity-90 transition">Send Task via Telegram →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section>
+      <h2 class="text-xl font-bold text-white mb-4">🔗 Quick Links</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <a href="https://anjunzhang.app.n8n.cloud" target="_blank" class="bg-card border border-border rounded-xl p-4 text-center hover:border-accent/50 transition glow"><div class="text-lg mb-1">⚡</div><div class="text-xs font-medium">n8n</div></a>
+        <a href="https://vercel.com" target="_blank" class="bg-card border border-border rounded-xl p-4 text-center hover:border-accent/50 transition glow"><div class="text-lg mb-1">▲</div><div class="text-xs font-medium">Vercel</div></a>
+        <a href="https://github.com/titancoder666" target="_blank" class="bg-card border border-border rounded-xl p-4 text-center hover:border-accent/50 transition glow"><div class="text-lg mb-1">🐙</div><div class="text-xs font-medium">GitHub</div></a>
+        <a href="https://unai-nho8.vercel.app" target="_blank" class="bg-card border border-border rounded-xl p-4 text-center hover:border-accent/50 transition glow"><div class="text-lg mb-1">✍️</div><div class="text-xs font-medium">UnAI</div></a>
+        <a href="https://polymarket-tax-engine.vercel.app" target="_blank" class="bg-card border border-border rounded-xl p-4 text-center hover:border-accent/50 transition glow"><div class="text-lg mb-1">💰</div><div class="text-xs font-medium">Tax Engine</div></a>
+        <a href="https://t.me/Anjunzhang" target="_blank" class="bg-card border border-border rounded-xl p-4 text-center hover:border-accent/50 transition glow"><div class="text-lg mb-1">📨</div><div class="text-xs font-medium">Telegram</div></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-border px-6 py-4 text-center text-xs text-gray-600">
+    Built by Alien 🛸 · OpenClaw Powered
+  </footer>
+
+  <script>
+    // Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Deadlines data (embedded from JSON files)
+    const allDeadlines = [
+      // HU 202
+      {"course":"HU 202","date":"2026-01-23T23:59:00","title":"Week 1 Discussion Post + Perusall Warm-Up","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-01-26T10:10:00","title":"Reading Quiz #1 (Marx/Davis)","type":"quiz"},
+      {"course":"HU 202","date":"2026-01-28T23:59:00","title":"Week 2 Discussion Post","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-02-02T10:10:00","title":"Reading Quiz #2 + Perusall (Nietzsche)","type":"quiz_annotation"},
+      {"course":"HU 202","date":"2026-02-04T23:59:00","title":"Week 3 Discussion Post","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-02-09T10:10:00","title":"Reading Quiz #3 + Perusall (Sartre/de Beauvoir)","type":"quiz_annotation"},
+      {"course":"HU 202","date":"2026-02-11T23:59:00","title":"Week 4 Discussion Post","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-02-16T10:10:00","title":"Perusall Annotation (Murdoch)","type":"annotation"},
+      {"course":"HU 202","date":"2026-02-18T10:10:00","title":"IN-CLASS EXAM (Weeks 1-4)","type":"exam","priority":"HIGH"},
+      {"course":"HU 202","date":"2026-02-20T23:59:00","title":"Week 5 Discussion Post","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-02-23T10:10:00","title":"Reading Quiz #4 (Nussbaum)","type":"quiz"},
+      {"course":"HU 202","date":"2026-02-25T23:59:00","title":"Week 6 Discussion Post","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-03-02T10:10:00","title":"Reading Quiz #5 + Perusall (Rankine's Citizen)","type":"quiz_annotation"},
+      {"course":"HU 202","date":"2026-03-06T23:59:00","title":"Week 7 Discussion Post","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-03-16T10:10:00","title":"Perusall Annotation (Leopold 'The Land Ethic')","type":"annotation"},
+      {"course":"HU 202","date":"2026-03-18T23:59:00","title":"Week 8 Discussion Post","type":"discussion_post"},
+      {"course":"HU 202","date":"2026-03-23T10:10:00","title":"FINAL EXAM","type":"exam","priority":"CRITICAL"},
+      {"course":"HU 202","date":"2026-03-27T00:00:00","title":"Capstone Kickoff","type":"event","priority":"HIGH"},
+      {"course":"HU 202","date":"2026-04-24T23:59:00","title":"CAPSTONE SUBMISSION DEADLINE","type":"capstone","priority":"CRITICAL"},
+      {"course":"HU 202","date":"2026-04-27T00:00:00","title":"Capstone Defenses Begin (Week 14)","type":"capstone","priority":"HIGH"},
+      {"course":"HU 202","date":"2026-05-04T00:00:00","title":"Capstone Defenses Continue (Week 15)","type":"capstone","priority":"HIGH"},
+      // CS 131
+      {"course":"CS 131","date":"2026-02-16T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-02-23T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-02-24T23:59:00","title":"Last Day to Drop Without 'W'","type":"administrative","priority":"HIGH"},
+      {"course":"CS 131","date":"2026-02-26T18:30:00","title":"Midterm 1","type":"exam","priority":"CRITICAL"},
+      {"course":"CS 131","date":"2026-03-02T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-03-09T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-03-23T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-03-30T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-04-02T18:30:00","title":"Midterm 2","type":"exam","priority":"CRITICAL"},
+      {"course":"CS 131","date":"2026-04-03T23:59:00","title":"Last Day to Drop With 'W'","type":"administrative","priority":"HIGH"},
+      {"course":"CS 131","date":"2026-04-06T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-04-13T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-04-20T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-04-27T23:59:00","title":"CS 131 Problem Set","type":"homework"},
+      {"course":"CS 131","date":"2026-05-04T23:59:00","title":"CS 131 Problem Set (likely last one)","type":"homework"},
+      {"course":"CS 131","date":"2026-05-07T12:00:00","title":"Final Exam","type":"exam","priority":"CRITICAL"},
+      // CS 111
+      {"course":"CS 111","date":"2026-02-01T23:59:00","title":"Problem Set 0 (all)","type":"homework"},
+      {"course":"CS 111","date":"2026-02-02T23:59:00","title":"Last Day to Add CS 111","type":"administrative","priority":"HIGH"},
+      {"course":"CS 111","date":"2026-02-05T23:59:00","title":"Problem Set 1, Part I","type":"homework"},
+      {"course":"CS 111","date":"2026-02-08T23:59:00","title":"Problem Set 1, Part II","type":"homework"},
+      {"course":"CS 111","date":"2026-02-12T23:59:00","title":"Problem Set 2, Part I","type":"homework"},
+      {"course":"CS 111","date":"2026-02-15T23:59:00","title":"Problem Set 2, Part II","type":"homework"},
+      {"course":"CS 111","date":"2026-02-19T23:59:00","title":"Problem Set 3, Part I","type":"homework"},
+      {"course":"CS 111","date":"2026-02-22T23:59:00","title":"Problem Set 3, Part II","type":"homework"},
+      {"course":"CS 111","date":"2026-02-24T23:59:00","title":"Last Day to Drop Without 'W'","type":"administrative","priority":"HIGH"},
+      {"course":"CS 111","date":"2026-02-26T23:59:00","title":"Problem Set 4, Part I","type":"homework"},
+      {"course":"CS 111","date":"2026-03-01T23:59:00","title":"Problem Set 4, Part II","type":"homework"},
+      {"course":"CS 111","date":"2026-03-04T18:30:00","title":"Midterm 1","type":"exam","priority":"CRITICAL"},
+      {"course":"CS 111","date":"2026-03-19T23:59:00","title":"Problem Set 5, Part I","type":"homework"},
+      {"course":"CS 111","date":"2026-03-22T23:59:00","title":"Problem Set 5, Part II","type":"homework"},
+      {"course":"CS 111","date":"2026-04-15T18:30:00","title":"Midterm 2","type":"exam","priority":"CRITICAL"},
+      // NS 202
+      {"course":"NS 202","date":"2026-02-09T23:59:00","title":"Team Contracts + Annotated Bibliography","type":"homework","priority":"HIGH"},
+      {"course":"NS 202","date":"2026-02-16T23:59:00","title":"Team Population Project","type":"homework","priority":"HIGH"},
+      {"course":"NS 202","date":"2026-02-17T23:59:00","title":"Outbreak Lab Report","type":"lab"},
+      {"course":"NS 202","date":"2026-03-02T23:59:00","title":"GMO/Glyphosate Analysis + Team Storyboard","type":"lab","priority":"HIGH"},
+      {"course":"NS 202","date":"2026-03-16T23:59:00","title":"Revised Team Contracts + Draft Team Project","type":"homework"},
+      {"course":"NS 202","date":"2026-03-20T23:59:00","title":"Ecological Footprint Lab","type":"lab"},
+      {"course":"NS 202","date":"2026-03-25T10:10:00","title":"Final Exam","type":"exam","priority":"CRITICAL"},
+      {"course":"NS 202","date":"2026-03-27T23:59:00","title":"Team Project (FINAL)","type":"homework","priority":"CRITICAL"},
+      {"course":"NS 202","date":"2026-03-27T00:00:00","title":"Capstone Kickoff (MANDATORY)","type":"event","priority":"CRITICAL"},
+      {"course":"NS 202","date":"2026-04-24T23:59:00","title":"Capstone Turn-In Event","type":"capstone","priority":"CRITICAL"}
+    ].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    const courseColors = {
+      'HU 202': '#a78bfa',
+      'CS 131': '#60a5fa',
+      'CS 111': '#34d399',
+      'NS 202': '#fbbf24'
+    };
+
+    let currentFilter = 'all';
+
+    function categorize(d) {
+      const now = new Date();
+      const due = new Date(d.date);
+      const diff = (due - now) / (1000 * 60 * 60 * 24);
+      if (diff < 0 || (diff >= 0 && diff < 1)) return 'overdue';
+      if (diff < 7) return 'week';
+      return 'later';
+    }
+
+    function countdown(dateStr) {
+      const now = new Date();
+      const due = new Date(dateStr);
+      const diff = due - now;
+      if (diff < 0) { const d = Math.abs(Math.floor(diff/86400000)); return d === 0 ? 'Today' : d + 'd overdue'; }
+      const days = Math.floor(diff / 86400000);
+      if (days === 0) return 'Today';
+      if (days === 1) return 'Tomorrow';
+      return days + ' days';
+    }
+
+    function filterDeadlines(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.deadline-filter').forEach(b => {
+        b.className = b.className.replace(/bg-accent\/20 text-accent border-accent\/30/g, 'bg-bg text-gray-400 border-border');
+      });
+      render();
+    }
+
+    function render() {
+      const now = new Date();
+      // Only show future + recent (past 7 days) deadlines
+      const visible = allDeadlines.filter(d => {
+        const due = new Date(d.date);
+        const daysPast = (now - due) / 86400000;
+        if (daysPast > 7) return false;
+        const cat = categorize(d);
+        return currentFilter === 'all' || cat === currentFilter;
+      });
+
+      const container = document.getElementById('deadlines-container');
+      if (visible.length === 0) {
+        container.innerHTML = '<div class="text-center text-gray-500 py-8">No deadlines in this category 🎉</div>';
+        return;
+      }
+
+      container.innerHTML = visible.map(d => {
+        const cat = categorize(d);
+        const dotColor = cat === 'overdue' ? 'bg-red-500' : cat === 'week' ? 'bg-yellow-400' : 'bg-green-400';
+        const borderColor = cat === 'overdue' ? 'border-red-500/30' : cat === 'week' ? 'border-yellow-500/20' : 'border-border';
+        const cc = courseColors[d.course] || '#888';
+        const isExam = d.type === 'exam';
+        const dateStr = new Date(d.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const timeStr = new Date(d.date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        return `<div class="bg-card border ${borderColor} rounded-lg p-3 sm:p-4 flex items-center gap-3 ${isExam ? 'ring-1 ring-red-500/20' : ''}">
+          <div class="w-2 h-2 rounded-full ${dotColor} shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded" style="background:${cc}22;color:${cc}">${d.course}</span>
+              ${isExam ? '<span class="text-xs font-bold text-red-400">⚠️ EXAM</span>' : ''}
+              ${d.priority === 'CRITICAL' && !isExam ? '<span class="text-xs font-bold text-red-400">❗</span>' : ''}
+            </div>
+            <div class="text-sm font-medium text-white mt-1 truncate">${d.title}</div>
+            <div class="text-xs text-gray-500 mt-0.5">${dateStr} · ${timeStr}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-sm font-semibold ${cat === 'overdue' ? 'text-red-400' : cat === 'week' ? 'text-yellow-400' : 'text-green-400'}">${countdown(d.date)}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
